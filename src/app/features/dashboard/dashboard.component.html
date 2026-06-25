@@ -1,0 +1,226 @@
+<div class="dashboard-container">
+
+  <header class="header">
+
+    <div>
+
+      <h1>FlowPay</h1>
+
+      <span>
+        Central de Monitoramento
+      </span>
+
+    </div>
+
+    <div class="update-info">
+
+      <mat-icon>
+        sync
+      </mat-icon>
+
+      <span>
+        Atualizado às
+        {{ ultimaAtualizacao() | date:'HH:mm:ss' }}
+      </span>
+
+    </div>
+
+  </header>
+
+  @if (dashboard(); as d) {
+
+  <section class="kpis">
+
+    <mat-card class="kpi-card primary">
+
+      <mat-icon>
+        headset_mic
+      </mat-icon>
+
+      <div>
+
+        <h2>
+          {{ d.totalAtivos }}
+        </h2>
+
+        <span>
+          Atendimentos Ativos
+        </span>
+
+      </div>
+
+    </mat-card>
+
+    <mat-card class="kpi-card warning">
+
+      <mat-icon>
+        schedule
+      </mat-icon>
+
+      <div>
+
+        <h2>
+          {{ totalFila() }}
+        </h2>
+
+        <span>
+          Em Fila
+        </span>
+
+      </div>
+
+    </mat-card>
+
+    <mat-card class="kpi-card success">
+
+      <mat-icon>
+        credit_card
+      </mat-icon>
+
+      <div>
+
+        <h2>
+          {{ d.ativosCartao }}
+        </h2>
+
+        <span>
+          Cartões
+        </span>
+
+      </div>
+
+    </mat-card>
+
+    <mat-card class="kpi-card info">
+
+      <mat-icon>
+        account_balance
+      </mat-icon>
+
+      <div>
+
+        <h2>
+          {{ d.ativosEmprestimo }}
+        </h2>
+
+        <span>
+          Empréstimos
+        </span>
+
+      </div>
+
+    </mat-card>
+
+  </section>
+
+  <section class="details-grid">
+
+    <mat-card class="panel">
+
+      <div class="panel-header">
+
+        <mat-icon>
+          queue
+        </mat-icon>
+
+        <h3>
+          Filas por Assunto
+        </h3>
+
+      </div>
+
+      <div class="metric">
+
+        <span>
+          Cartões
+        </span>
+
+        <strong>
+          {{ d.filaCartao }}
+        </strong>
+
+      </div>
+
+      <div class="metric">
+
+        <span>
+          Empréstimos
+        </span>
+
+        <strong>
+          {{ d.filaEmprestimo }}
+        </strong>
+
+      </div>
+
+      <div class="metric">
+
+        <span>
+          Outros
+        </span>
+
+        <strong>
+          {{ d.filaOutros }}
+        </strong>
+
+      </div>
+
+    </mat-card>
+
+    <mat-card class="panel">
+
+      <div class="panel-header">
+
+        <mat-icon>
+          groups
+        </mat-icon>
+
+        <h3>
+          Atendimentos Ativos
+        </h3>
+
+      </div>
+
+      <div class="metric">
+
+        <span>
+          Cartões
+        </span>
+
+        <strong>
+          {{ d.ativosCartao }}
+        </strong>
+
+      </div>
+
+      <div class="metric">
+
+        <span>
+          Empréstimos
+        </span>
+
+        <strong>
+          {{ d.ativosEmprestimo }}
+        </strong>
+
+      </div>
+
+      <div class="metric">
+
+        <span>
+          Outros
+        </span>
+
+        <strong>
+          {{ d.ativosOutros }}
+        </strong>
+
+      </div>
+
+    </mat-card>
+
+  </section>
+
+  }
+
+</div>
